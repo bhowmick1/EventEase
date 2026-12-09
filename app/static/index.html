@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEase | Discover Experiences</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">
+        <span>✳</span> EventEase
+    </a>
+
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#events">Discover</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <button class="admin-link" onclick="toggleAdmin()">
+        Admin Panel ↗
+    </button>
+</header>
+
+<main id="home">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="live-dot"></span>
+                EXPERIENCES WORTH REMEMBERING
+            </div>
+
+            <h1>
+                Find your next<br>
+                <span>great experience.</span>
+            </h1>
+
+            <p class="hero-description">
+                From inspiring conferences to unforgettable nights,
+                discover the events that bring people together.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#events" class="primary-btn">
+                    Explore Events →
+                </a>
+
+                <a href="#about" class="text-btn">
+                    Discover EventEase ↗
+                </a>
+            </div>
+
+            <div class="hero-numbers">
+                <div>
+                    <strong>01</strong>
+                    <span>Discover</span>
+                </div>
+                <div>
+                    <strong>02</strong>
+                    <span>Connect</span>
+                </div>
+                <div>
+                    <strong>03</strong>
+                    <span>Experience</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img
+                src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1100"
+                alt="Live event">
+
+            <div class="hero-image-label">
+                <span>✦ CURATED EXPERIENCES</span>
+                <strong>Make every moment count.</strong>
+            </div>
+
+            <div class="hero-floating">
+                ✦ Discover something extraordinary
+            </div>
+        </div>
+    </section>
+
+
+    <!-- EVENTS -->
+    <section class="event-section" id="events">
+
+        <div class="section-top">
+            <div>
+                <div class="eyebrow">THE EVENT COLLECTION</div>
+                <h2>Explore <span>what's happening.</span></h2>
+                <p>Find your place at something exciting.</p>
+            </div>
+
+            <div class="event-count" id="eventCount">
+                Loading events...
+            </div>
+        </div>
+
+        <div class="search-panel">
+            <div class="search-field">
+                <span>⌕</span>
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Search events, venues or experiences...">
+            </div>
+
+            <button class="search-btn" onclick="renderEvents()">
+                Search Events →
+            </button>
+        </div>
+
+        <div class="filters">
+            <button class="filter active" data-category="All">All Events</button>
+            <button class="filter" data-category="Technology">Technology</button>
+            <button class="filter" data-category="Music">Music</button>
+            <button class="filter" data-category="Business">Business</button>
+            <button class="filter" data-category="Education">Education</button>
+        </div>
+
+        <div class="event-grid" id="eventGrid">
+            <p class="empty">Loading experiences...</p>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+
+        <div class="about-heading">
+            <div class="eyebrow">A BETTER WAY TO EXPERIENCE EVENTS</div>
+
+            <h2>
+                Good events bring<br>
+                <span>people together.</span>
+            </h2>
+        </div>
+
+        <div class="about-copy">
+            <p>
+                EventEase makes discovering and managing events simple.
+                Explore experiences, register for events and keep
+                everything organized in one place.
+            </p>
+
+            <div class="about-points">
+                <div><span>01</span> Discover exciting events</div>
+                <div><span>02</span> Register with ease</div>
+                <div><span>03</span> Manage your experiences</div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="eyebrow">YOUR NEXT EXPERIENCE AWAITS</div>
+
+        <h2>
+            Don't just hear about it.<br>
+            <span>Be there.</span>
+        </h2>
+
+        <a href="#events" class="primary-btn">
+            Find Your Next Event →
+        </a>
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <section class="admin-section hidden" id="adminSection">
+
+        <div class="section-top">
+            <div>
+                <div class="eyebrow">EVENT MANAGEMENT</div>
+                <h2>Admin <span>Dashboard.</span></h2>
+                <p>Manage events and view attendee registrations.</p>
+            </div>
+
+            <button class="close-admin" onclick="toggleAdmin()">
+                Close ×
+            </button>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Events</span>
+                <strong id="totalEvents">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Total Registrations</span>
+                <strong id="totalRegistrations">0</strong>
+            </div>
+
+        </div>
+
+        <div class="admin-content">
+
+            <!-- CREATE EVENT FORM -->
+            <div class="admin-form">
+
+                <h3>Create a new event</h3>
+
+                <form id="eventForm">
+
+                    <label>Event name</label>
+                    <input
+                        name="name"
+                        required
+                        minlength="2"
+                        maxlength="150"
+                        placeholder="Enter event name">
+
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="">Select category</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Music">Music</option>
+                        <option value="Business">Business</option>
+                        <option value="Education">Education</option>
+                    </select>
+
+                    <label>Description</label>
+                    <textarea
+                        name="description"
+                        required
+                        placeholder="Describe your event"></textarea>
+
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+
+                    <label>Venue</label>
+                    <input
+                        name="venue"
+                        required
+                        placeholder="Event venue">
+
+                    <label>Image URL (optional)</label>
+                    <input
+                        name="image"
+                        type="url"
+                        placeholder="https://...">
+
+                    <button class="primary-btn full-btn" type="submit">
+                        Create Event +
+                    </button>
+
+                    <p class="form-message" id="eventMessage"></p>
+
+                </form>
+            </div>
+
+
+            <!-- MANAGE EVENTS -->
+            <div class="admin-list">
+
+                <h3>Manage events</h3>
+
+                <div id="adminEvents">
+                    <p class="empty">Loading events...</p>
+                </div>
+
+                <h3 class="registration-heading">
+                    Attendee registrations
+                </h3>
+
+                <div id="registrationList">
+                    <p class="empty">Loading registrations...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- REGISTRATION MODAL -->
+<div class="modal hidden" id="registrationModal">
+
+    <div class="modal-box">
+
+        <button class="modal-close" onclick="closeModal()">
+            ×
+        </button>
+
+        <div class="eyebrow">SAVE YOUR SPOT</div>
+
+        <h2>Join the <span>experience.</span></h2>
+
+        <p id="modalEventName"></p>
+
+        <form id="registrationForm">
+
+            <input type="hidden" id="eventId">
+
+            <label>Full name</label>
+            <input
+                type="text"
+                id="userName"
+                required
+                placeholder="Your full name">
+
+            <label>Email address</label>
+            <input
+                type="email"
+                id="userEmail"
+                required
+                placeholder="Your email">
+
+            <button type="submit" class="primary-btn full-btn">
+                Confirm Registration →
+            </button>
+
+        </form>
+
+        <p class="form-message" id="formMessage"></p>
+
+    </div>
+
+</div>
+
+
+<footer>
+    <a class="logo" href="#home">
+        <span>✳</span> EventEase
+    </a>
+
+    <p>Discover. Connect. Experience.</p>
+
+    <span>© 2026 EventEase</span>
+</footer>
+
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
